@@ -6,12 +6,15 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download project
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up Java
@@ -20,21 +23,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK 35
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Extract project
+      - name: Extract Android project
         run: unzip -q AK_MUSIC_Android_Source.zip
 
-      - name: Build APK
+      - name: Build AK MUSIC
         run: gradle -p AK_MUSIC_Android assembleDebug
 
       - name: Upload APK
@@ -42,3 +39,5 @@ jobs:
         with:
           name: AK-MUSIC-APK
           path: AK_MUSIC_Android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
