@@ -1,10 +1,10 @@
 
-name: Build AK MUSIC APK
+name: Build AK MUSIC V2
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,16 +28,16 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract Android project
-        run: unzip -q AK_MUSIC_Android_Source.zip
+      - name: Extract AK MUSIC V2
+        run: unzip -q AK_MUSIC_V2_Animated_Source.zip -d .
 
-      - name: Build AK MUSIC
-        run: gradle -p AK_MUSIC_Android assembleDebug
+      - name: Build APK
+        run: gradle -p AK_MUSIC_V2 --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AK-MUSIC-APK
-          path: AK_MUSIC_Android/app/build/outputs/apk/debug/app-debug.apk
+          name: AK-MUSIC-V2
+          path: AK_MUSIC_V2/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
